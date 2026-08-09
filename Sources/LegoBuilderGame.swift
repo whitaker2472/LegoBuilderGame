@@ -38,7 +38,7 @@ struct LegoBuilderGameView: View {
     
     var targetPositions: [CGPoint] {
         let level = levels[currentLevel]
-        return level.targetShape.map { CGPoint(x: $0.0 * 50 + 100, y: $0.1 * 50 + 100) }
+        return level.targetShape.map { CGPoint(x: $0.x * 50 + 100, y: $0.y * 50 + 100) }
     }
     
     var body: some View {
