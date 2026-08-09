@@ -25,9 +25,6 @@ struct GameLevel {
 struct LegoBuilderGameView: View {
     @State private var blocks: [LegoBlock] = []
     @State private var currentLevel: Int = 0
-    @State private var isDragging: Bool = false
-    @State private var draggedBlock: LegoBlock?
-    @State private var dragOffset: CGSize = .zero
     
     let colors: [Color] = [.red, .orange, .yellow, .green, .blue, .purple, .brown]
     let levels: [GameLevel] = [
@@ -75,22 +72,14 @@ struct LegoBuilderGameView: View {
                             .position(block.position)
                             .gesture(
                                 DragGesture()
-                                    .onBegan { _ in
+                                    .onEnded { value in
                                         if !block.isLocked {
-                                            isDragging = true
-                                            draggedBlock = block
+                                            let snappedX = round(value.location.x / 50) * 50
+                                            let snappedY = round(value.location.y / 50) * 50
+                                            let snappedBlock = LegoBlock(color: block.color, size: block.size, position: CGPoint(x: snappedX, y: snappedY), isLocked: true)
+                                            blocks.removeAll { $0.id == block.id }
+                                            blocks.append(snappedBlock)
                                         }
-                                    }
-                                    .onChanged { value in
-                                        if let blockId = draggedBlock?.id,
-                                           let index = blocks.firstIndex(where: { $0.id == blockId }) {
-                                            blocks[index].position = value.location
-                                        }
-                                    }
-                                    .onEnded { _ in
-                                        isDragging = false
-                                        draggedBlock = nil
-                                        snapBlocksToGrid()
                                     }
                             )
                     }
