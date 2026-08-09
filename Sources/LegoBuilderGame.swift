@@ -31,9 +31,9 @@ struct LegoBuilderGameView: View {
     
     let colors: [Color] = [.red, .orange, .yellow, .green, .blue, .purple, .brown]
     let levels: [GameLevel] = [
-        GameLevel(name: "Basic Bridge", targetShape: [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1)], maxBlocks: 10),
-        GameLevel(name: "Simple House", targetShape: [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (1, 2)], maxBlocks: 15),
-        GameLevel(name: "Tower Base", targetShape: [(1, 0), (0, 1), (1, 1), (2, 1), (1, 2)], maxBlocks: 12)
+        GameLevel(name: "Basic Bridge", targetShape: [CGPoint(x: 0, y: 0), CGPoint(x: 1, y: 0), CGPoint(x: 2, y: 0), CGPoint(x: 0, y: 1), CGPoint(x: 2, y: 1)], maxBlocks: 10),
+        GameLevel(name: "Simple House", targetShape: [CGPoint(x: 0, y: 0), CGPoint(x: 1, y: 0), CGPoint(x: 2, y: 0), CGPoint(x: 0, y: 1), CGPoint(x: 2, y: 1), CGPoint(x: 1, y: 2)], maxBlocks: 15),
+        GameLevel(name: "Tower Base", targetShape: [CGPoint(x: 1, y: 0), CGPoint(x: 0, y: 1), CGPoint(x: 1, y: 1), CGPoint(x: 2, y: 1), CGPoint(x: 1, y: 2)], maxBlocks: 12)
     ]
     
     var targetPositions: [CGPoint] {
